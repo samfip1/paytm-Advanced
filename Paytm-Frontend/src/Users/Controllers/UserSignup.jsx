@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import LoginAdmin from "../Components/LoginAdmin";
 
 const UserSignUp = () => {
     const navigate = useNavigate();
@@ -125,7 +126,7 @@ const UserSignUp = () => {
                 console.error(
                     `API request failed with status ${response.status}: ${errorMessage}`
                 );
-                setApiError(errorMessage); // Display API error to user
+                setApiError(errorMessage); 
                 throw new Error(errorMessage);
             }
 
@@ -156,6 +157,8 @@ const UserSignUp = () => {
     };
 
     return (
+        <div>
+            <LoginAdmin />
         <div className="flex justify-center items-center min-h-screen bg-gray-100 px-4 py-8">
             <div className="bg-white rounded-lg shadow-md p-6 sm:p-8 w-full max-w-md">
                 <h2 className="text-2xl font-bold text-blue-900 mb-2 text-center">
@@ -395,6 +398,7 @@ const UserSignUp = () => {
                     </button>
                 </p>
             </div>
+        </div>
         </div>
     );
 };

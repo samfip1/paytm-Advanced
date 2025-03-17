@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom"; // Import Link
+import { useNavigate, Link } from "react-router-dom"; 
+import LoginAdmin from "../Components/LoginAdmin";
 
 const API_ENDPOINT =
-    "https://paytm-backend-neod.onrender.com/api/v1/user/signin"; // Example constant
+    "https://paytm-backend-neod.onrender.com/api/v1/user/signin"; 
 
 const UserSignIn = () => {
     const navigate = useNavigate();
@@ -36,13 +37,13 @@ const UserSignIn = () => {
 
         if (!formData.username.trim()) {
             newErrors.username = "Username is required";
-        } // Consider adding username regex validation here
+        } 
 
         if (!formData.password) {
             newErrors.password = "Password is required";
         } else if (formData.password.length < 8) {
             newErrors.password = "Password must be at least 8 characters long";
-        } // Example minimum length
+        } 
 
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
@@ -88,15 +89,10 @@ const UserSignIn = () => {
             }
 
             const data = await response.json();
-            console.log("Token received:", data.token); // DEBUG
+            console.log("Token received:", data.token); 
 
             localStorage.setItem("authToken", data.token);
-            console.log("Token stored in localStorage:", localStorage.getItem("authToken"));  // DEBUG
-
-            setSuccessMessage("Login successful! Redirecting...");
-            setTimeout(() => {
-                navigate("/user");
-            }, 2000);
+            console.log("Token stored in localStorage:", localStorage.getItem("authToken"));  
 
 
             setSuccessMessage("Login successful! Redirecting...");
@@ -114,17 +110,16 @@ const UserSignIn = () => {
    
 
     return (
-        <div className="flex justify-center items-center min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-md w-full space-y-8">
+        <div>
+            <LoginAdmin  />
+        <div className="flex justify-center items-center min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:p-5">
+            <div className="max-w-md w-full space-y-8 ">
+                <div className="bg-white shadow overflow-hidden sm:rounded-lg">
                 <div>
                     <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-                        Create your account
+                        Login your account
                     </h2>
-                    <p className="mt-2 text-center text-sm text-gray-600">
-                        Join PayTM and start your financial journey
-                    </p>
                 </div>
-                <div className="bg-white shadow overflow-hidden sm:rounded-lg">
                     <div className="p-6">
                         {apiError && (
                             <div
@@ -257,6 +252,7 @@ const UserSignIn = () => {
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     );
 };
